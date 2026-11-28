@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Snail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const categories = [
   { label: "Betta", text: "Discover marbled patterns, bright solids, and long, flowing fins.", image: "/media/catalog-red-blue-betta-cutout.png", href: "/collection?category=Bettas" },
   { label: "Aquariums", text: "Take a closer look at glass tanks and planted setups.", image: "/media/catalog/aquarium-1.png", href: "/collection?category=Aquariums" },
   { label: "Food", text: "Browse pellets and treats for your betta’s feeding routine.", image: "/media/catalog/food-1.png", href: "/collection?category=Food" },
-  { label: "Snails", text: "Curious about snails for your aquarium? Ask us about availability.", image: "", href: "/contact" },
+  { label: "Snails", text: "Curious about snails for your aquarium? Ask us about availability.", image: "/media/showcase-snail.png", href: "/contact", action: "Ask about snails" },
 ];
 
 export function CategoryShowcase() {
@@ -85,14 +84,10 @@ export function CategoryShowcase() {
           </nav>
         </div>
         <div className="category-previews" ref={previews}>
-          {categories.map(({ label, image, href }) => (
+          {categories.map(({ label, image, href, action }) => (
             <article key={label} id={`showcase-${label.toLowerCase()}`} className="preview-pane" aria-label={label}>
-              {image ? (
-                <Image src={image} alt={label} width={560} height={360} />
-              ) : (
-                <Snail size={130} strokeWidth={1} aria-hidden="true" />
-              )}
-              <Link className="pill" href={href}>{image ? `Explore ${label}` : "Ask about snails"} ↗︎</Link>
+              <Image src={image} alt={label} width={560} height={360} sizes="(max-width: 700px) 90vw, 60vw" />
+              <Link className="pill" href={href}>{action ?? `Explore ${label}`} ↗︎</Link>
             </article>
           ))}
         </div>
