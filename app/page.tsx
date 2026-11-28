@@ -11,7 +11,8 @@ function InlineFish({index}:{index:number}) {
   return <span className="inline-fish" aria-hidden="true">{[0,1,2].map(offset=><Image key={offset} src={'/media/figma/'+specimens[(index+offset)%5][1]+'.png'} width={100} height={100} alt="" style={{animationDelay:offset*3+"s"}}/>)}</span>;
 }
 export default function Home(){
-  return <><section className="intro"><h1>Where <InlineFish index={0}/> betta<br/>people find their<br/>next <InlineFish index={2}/> fish.</h1><p>Explore a collection of bettas, from marbled koi to flowing longfins.</p><div className="actions"><Link className="pill" href="/collection">Explore collection ↗︎</Link><Link className="pill soft" href="/about">Meet Betta Freaks</Link></div></section>
+  return <><section className="intro">
+      <h1>Where <InlineFish index={0}/> betta<br/>people find their<br/>next <InlineFish index={2}/> fish.</h1><p>Explore a collection of bettas, from marbled koi to flowing longfins.</p><div className="actions"><Link className="pill" href="/collection">Explore collection ↗︎</Link><Link className="pill soft" href="/about">Meet Betta Freaks</Link></div></section>
     <CategoryShowcase/>
     <section className="keeper-note" aria-label="Testimonials preview">
       <small>Keeper stories · Sample testimonial</small>
