@@ -1,4 +1,5 @@
 "use client";
+import { ArrowIcon } from "@/components/storefront/arrow-icon";
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag } from "lucide-react";
@@ -26,15 +27,15 @@ export function GalleryMenu() {
     <header className="gallery-header">
     <Link href="/" className="gallery-brand"><Image src="/media/betta-header-logo.png" alt="" width={32} height={32} /><span>Betta Freaks</span></Link>
     {pathname === "/" ? <nav className="gallery-quick-links" aria-label="Store information">
-      <Link href="/faq">FAQ ↗︎</Link><Link href="/shipping">Shipping ↗︎</Link>
-      <Link href="/live-arrival-guarantee">Live arrival ↗︎</Link><Link href="/store-credit-policy">Store credit ↗︎</Link>
-      <Link href="/accessories">Aquarium care ↗︎</Link><Link href="/live-foods">Live foods ↗︎</Link>
-      <Link href="/auth/sign-in?next=/owner">Owner sign in ↗︎</Link>
+      <Link href="/faq">FAQ <ArrowIcon /></Link><Link href="/shipping">Shipping <ArrowIcon /></Link>
+      <Link href="/live-arrival-guarantee">Live arrival <ArrowIcon /></Link><Link href="/store-credit-policy">Store credit <ArrowIcon /></Link>
+      <Link href="/accessories">Aquarium care <ArrowIcon /></Link><Link href="/live-foods">Live foods <ArrowIcon /></Link>
+      <Link href="/auth/sign-in?next=/owner">Owner sign in <ArrowIcon /></Link>
     </nav> : <span className="gallery-edition">Living color. Individual character.</span>}
     </header>
     <div className="gallery-menu" ref={root}>
       {open && <nav className="gallery-menu-links" id="gallery-navigation" aria-label="Main navigation">
-        {[["/", "Gallery"], ["/new-arrivals", "Collection"], ["/about", "About"], ["/contact", "Contact"], ["/account", "Account"], ["/cart", `Bag (${hydrated ? itemCount : 0})`]].map(([href, label], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={pathname === href ? "page" : undefined}><span>{label}</span><small>0{i + 1} ↗︎</small></Link>)}
+        {[["/", "Gallery"], ["/new-arrivals", "Collection"], ["/about", "About"], ["/contact", "Contact"], ["/account", "Account"], ["/cart", `Bag (${hydrated ? itemCount : 0})`]].map(([href, label], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={pathname === href ? "page" : undefined}><span>{label}</span><small>0{i + 1} <ArrowIcon /></small></Link>)}
       </nav>}
       <button ref={button} className="gallery-menu-toggle" aria-expanded={open} aria-controls="gallery-navigation" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}<span aria-hidden="true">{open ? "−" : "+"}</span></button>
       <Link href="/cart" className="gallery-bag-button" aria-label={`View bag, ${hydrated ? itemCount : 0} items`} onClick={() => setOpen(false)}>

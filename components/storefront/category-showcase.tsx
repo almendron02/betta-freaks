@@ -1,11 +1,12 @@
 "use client";
 
+import { ArrowIcon } from "@/components/storefront/arrow-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const categories = [
-  { label: "Betta", text: "Discover marbled patterns, bright solids, and long, flowing fins.", image: "/media/catalog-red-blue-betta-cutout.png", href: "/collection?category=Bettas" },
+  { label: "Betta", text: "Discover marbled patterns, bright solids, and long, flowing fins.", image: "/media/figma/butterfly-longfin.png", href: "/collection?category=Bettas" },
   { label: "Aquariums", text: "Take a closer look at glass tanks and planted setups.", image: "/media/catalog/aquarium-1.png", href: "/collection?category=Aquariums" },
   { label: "Food", text: "Browse pellets and treats for your betta’s feeding routine.", image: "/media/catalog/food-1.png", href: "/collection?category=Food" },
   { label: "Snails", text: "Curious about snails for your aquarium? Ask us about availability.", image: "/media/showcase-snail.png", href: "/contact", action: "Ask about snails" },
@@ -87,7 +88,7 @@ export function CategoryShowcase() {
           {categories.map(({ label, image, href, action }) => (
             <article key={label} id={`showcase-${label.toLowerCase()}`} className="preview-pane" aria-label={label}>
               <Image src={image} alt={label} width={560} height={360} sizes="(max-width: 700px) 90vw, 60vw" />
-              <Link className="pill" href={href}>{action ?? `Explore ${label}`} ↗︎</Link>
+              <Link className="pill" href={href}>{action ?? `Explore ${label}`} <ArrowIcon /></Link>
             </article>
           ))}
         </div>
