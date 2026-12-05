@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowIcon } from "@/components/storefront/arrow-icon";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -149,17 +150,17 @@ function GalleryCarousel({ pictures, category }: { pictures: typeof bettaPicture
           <article className="carousel-card" key={picture.src} ref={node => { cards.current[i] = node; }}
             style={{ "--slot": i < pictures.length / 2 ? i : i - pictures.length } as CSSProperties}
             aria-roledescription="slide" aria-label={`${i + 1} of ${pictures.length}: ${picture.name}`}>
-            <div className="carousel-caption"><Link href={`/new-arrivals?category=${category}`} tabIndex={active === i ? 0 : -1} aria-label={`View collection — ${picture.name}`}>View Collection ↗︎</Link></div>
+            <div className="carousel-caption"><Link href={`/new-arrivals?category=${category}`} tabIndex={active === i ? 0 : -1} aria-label={`View collection — ${picture.name}`}>View Collection <ArrowIcon /></Link></div>
             <div className="carousel-image"><Image src={picture.src} alt={picture.alt} fill sizes="(max-width: 600px) 70vw, 380px" priority={i === 0} draggable={false} /></div>
           </article>
         ))}
         <div className="gallery-controls">
-          <button onClick={() => advance(-1)} aria-label="Previous photo">←</button>
+          <button onClick={() => advance(-1)} aria-label="Previous photo"><ArrowIcon direction="left" /></button>
           <span aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, "0")} / {String(pictures.length).padStart(2, "0")}</span>
-          <button onClick={() => advance(1)} aria-label="Next photo">→</button>
+          <button onClick={() => advance(1)} aria-label="Next photo"><ArrowIcon direction="right" /></button>
         </div>
       </div>
-      <div className="gallery-bottom-note"><span>Selected with intention.</span><span>Scroll or drag to explore ↔︎</span></div>
+      <div className="gallery-bottom-note"><span>Selected with intention.</span><span>Scroll or drag to explore <ArrowIcon direction="horizontal" /></span></div>
     </section>
   );
 }
